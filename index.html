@@ -169,7 +169,7 @@ footer{margin-top:56px;text-align:center;font-family:var(--mono);font-size:11px;
 
   <div class="input-panel">
     <div class="pass-row">
-      <input type="password" id="passInput" value="correcthorsebatterystaple" spellcheck="false">
+      <input type="password" id="passInput" aria-label="password to test" autocomplete="off" value="correcthorsebatterystaple" spellcheck="false">
       <button class="toggle-vis" id="visBtn">show</button>
     </div>
     <div class="pool-chips" id="poolChips"></div>
@@ -244,21 +244,21 @@ function isCommon(str){
 function humanizeSeconds(seconds){
   if(seconds < 1) return 'instantly';
   const units = [
-    { label: 'second', secs: 1 },
-    { label: 'minute', secs: 60 },
-    { label: 'hour', secs: 3600 },
-    { label: 'day', secs: 86400 },
-    { label: 'year', secs: 31536000 },
-    { label: 'century', secs: 3153600000 }
+    { label: 'second', plural: 'seconds', secs: 1 },
+    { label: 'minute', plural: 'minutes', secs: 60 },
+    { label: 'hour', plural: 'hours', secs: 3600 },
+    { label: 'day', plural: 'days', secs: 86400 },
+    { label: 'year', plural: 'years', secs: 31536000 },
+    { label: 'century', plural: 'centuries', secs: 3153600000 }
   ];
-  if(seconds > 3.15e15) return 'longer than the age of the universe';
+  if(seconds > 4.35e17) return 'longer than the age of the universe';
   let chosen = units[0];
   for(const u of units){
     if(seconds >= u.secs) chosen = u;
   }
   const val = seconds / chosen.secs;
   const rounded = val >= 100 ? Math.round(val).toLocaleString() : val.toFixed(1);
-  return rounded + ' ' + chosen.label + (val >= 2 ? 's' : '');
+  return rounded + ' ' + (rounded === '1.0' ? chosen.label : chosen.plural);
 }
 
 const attackers = [
